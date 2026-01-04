@@ -1,0 +1,158 @@
+/* --- THEME CONFIGURATION --- */
+:root {
+    --bg: #050505;       /* Deep Black */
+    --card-bg: #0a0a0a;  /* Slightly Lighter Black */
+    --text: #ffffff;
+    --accent: #6366f1;   /* Indigo */
+    --border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Satoshi', sans-serif;
+    overflow-x: hidden;
+    cursor: default; 
+}
+
+h1, h2, h3, .heading-font {
+    font-family: 'Clash Display', sans-serif;
+}
+
+/* --- PRELOADER --- */
+.preloader {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: #000;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 5rem;
+    font-weight: 600;
+    font-family: 'Clash Display', sans-serif;
+}
+
+/* --- VISUAL FX --- */
+.noise {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0.04;
+    background: url('https://grainy-gradients.vercel.app/noise.svg');
+}
+
+.mouse-follower {
+    position: fixed;
+    top: 0; left: 0;
+    width: 20px; height: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9998;
+    transition: width 0.3s, height 0.3s, background 0.3s;
+    mix-blend-mode: difference;
+}
+
+/* --- HERO --- */
+.hero-img-container {
+    width: 280px;
+    height: 380px;
+    overflow: hidden;
+    border-radius: 100px;
+    position: relative;
+    margin: 0 2rem;
+    transform: scale(0.8);
+    opacity: 0;
+    border: 1px solid var(--border);
+}
+
+@media (max-width: 768px) {
+    .hero-img-container {
+        width: 180px;
+        height: 240px;
+        margin: 1rem 0;
+    }
+}
+
+.hero-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: filter 0.5s;
+}
+
+.hero-img-container:hover img {
+    filter: grayscale(0%);
+}
+
+/* --- GLASS CARDS --- */
+.glass-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(0,0,0,0.5));
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    border-radius: 20px;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+.glass-panel {
+    background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 3rem;
+    transition: transform 0.3s, border-color 0.3s;
+}
+.glass-panel:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255,255,255,0.2);
+}
+
+/* --- HORIZONTAL SCROLL --- */
+.horizontal-wrapper {
+    width: 100%;
+    overflow: hidden;
+    background: #080808;
+}
+.horizontal-content {
+    display: flex;
+    width: 600%; /* 1 Intro + 5 Projects = 6 Slides */
+    height: 100vh;
+}
+.h-section {
+    width: 100vw;
+    height: 100%;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    position: relative;
+}
+
+/* --- EXPERIENCE LIST --- */
+.exp-item {
+    border-bottom: 1px solid var(--border);
+    padding: 3rem 0;
+    transition: all 0.3s ease;
+}
+
+.exp-item:hover {
+    padding-left: 2rem;
+    background: linear-gradient(90deg, rgba(255,255,255,0.02), transparent);
+}
+
+::selection {
+    background: var(--accent);
+    color: white;
+}
